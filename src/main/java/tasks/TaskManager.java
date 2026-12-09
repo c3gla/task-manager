@@ -64,9 +64,15 @@ public class TaskManager {
         printTasks(tasks, "Brak zadań o tym priorytecie.");
     }
 
-    public void showOverdueTasks() {
-        List<Task> tasks = repository.findAll(task -> !task.isDone() &&
+    public List<Task> findOverdueTasks() {
+
+        return repository.findAll(task -> !task.isDone() &&
                 task.getDueDate().filter(d -> d.isBefore(LocalDate.now())).isPresent());
+    }
+
+    public void showOverdueTasks() {
+
+        List<Task> tasks = findOverdueTasks();
 
         printTasks(tasks, "Brak zaległych zadań.");
 
