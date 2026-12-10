@@ -51,15 +51,8 @@ public class Main {
                 case 1 -> {
                     System.out.print("Podaj nowe zadanie: ");
 
-                    String description;
+                    String description = scanner.nextLine();
 
-                    try {
-                        description = scanner.nextLine();
-                        if (description.isEmpty()) throw new IllegalArgumentException("Zadanie nie ma opisu.");
-                    } catch (IllegalArgumentException e) {
-                        System.out.println(e.getMessage());
-                        continue;
-                    }
                     Priority priority;
                     System.out.println("Wybierz priorytet zadania: ");
                     System.out.println("1. Niski \n2. Średni \n3. Wysoki");
@@ -95,10 +88,12 @@ public class Main {
                             System.out.println("Błąd formatu: " + e.getMessage() + ". Spróbuj ponownie: ");
                         }
                     }
-
-
-                    manager.addTask(new Task(description, priority, parseDate));
-                    System.out.println("Zadanie dodano!");
+                    try {
+                        manager.addTask(new Task(description, priority, parseDate));
+                        System.out.println("Zadanie dodano!");
+                    } catch (IllegalArgumentException e) {
+                        System.out.println(e.getMessage());
+                    }
 
 
                 }
