@@ -11,23 +11,23 @@ import java.util.Objects;
 public class TaskFileStorage {
 
     public void save(List<Task> tasks, Path path) throws IOException {
-        List<String> newListOfTasks = tasks.stream()
+        List<String> lines = tasks.stream()
                 .map(t -> t.getId() + ";" + t.getDescription() + ";"
                         + t.isDone() + ";" + t.getPriority() + ";"
                         + t.getDueDate().map(LocalDate::toString).orElse(""))
                 .toList();
 
-        Files.write(path, newListOfTasks);
+        Files.write(path, lines);
     }
 
     public List<Task> load(Path path) throws IOException {
         if (!Files.exists(path)) return new ArrayList<>();
 
-        List<String> loadedList = Files.readAllLines(path);
+        List<String> lines = Files.readAllLines(path);
         List<Task> tasks = new ArrayList<>();
 
-        for(String s : loadedList) {
-            String[] arguments = s.split(";", -1);
+        for(String line : lines) {
+            String[] arguments = line.split(";", -1);
             Task t = Task.restore(Integer.parseInt(arguments[0]),
                     arguments[1], Boolean.parseBoolean(arguments[2]),
                     Priority.valueOf(arguments[3]),

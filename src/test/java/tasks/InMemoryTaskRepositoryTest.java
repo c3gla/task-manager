@@ -13,12 +13,12 @@ public class InMemoryTaskRepositoryTest {
     private TaskRepository repository;
 
     @BeforeEach
-    void create() {
+    void setUp() {
         repository = new InMemoryTaskRepository();
     }
 
     @Test
-    void addedTaskInFindAllAndFindByIdReturnIt() {
+    void addedTaskInFindAllAndFindByIdReturns() {
         Task task = new Task("Test");
 
         repository.add(task);

@@ -39,15 +39,15 @@ public class Main {
 
             System.out.print("Twój wybór: ");
 
-            int choose;
+            int choice;
             try {
-                choose = Integer.parseInt(scanner.nextLine());
+                choice = Integer.parseInt(scanner.nextLine());
             } catch (NumberFormatException e) {
                 System.out.println("Podaj liczbę!");
                 continue;
             }
 
-            switch (choose) {
+            switch (choice) {
                 case 1 -> {
                     System.out.print("Podaj nowe zadanie: ");
 
@@ -64,15 +64,15 @@ public class Main {
                     System.out.println("Wybierz priorytet zadania: ");
                     System.out.println("1. Niski \n2. Średni \n3. Wysoki");
                     System.out.print("Twój wybór: ");
-                    int priorityChoose;
+                    int priorityChoice;
                     try {
-                        priorityChoose = Integer.parseInt(scanner.nextLine());
+                        priorityChoice = Integer.parseInt(scanner.nextLine());
 
                     } catch (NumberFormatException e) {
                         System.out.println("To nie liczba.");
                         continue;
                     }
-                    switch (priorityChoose) {
+                    switch (priorityChoice) {
                         case 1 -> priority = Priority.LOW;
                         case 2 -> priority = Priority.MEDIUM;
                         case 3 -> priority = Priority.HIGH;
@@ -106,7 +106,7 @@ public class Main {
 
                 case 3 -> {
                     manager.showTasks();
-                    System.out.print("Podaj numer indeksu zadania do usunięcia: ");
+                    System.out.print("Podaj numer id zadania do usunięcia: ");
 
                     try {
                         int id = Integer.parseInt(scanner.nextLine());

@@ -17,7 +17,7 @@ class TaskTest {
     }
 
     @Test
-    void newTaskHaveStatusFalseAndPriorityLOW() {
+    void newTaskIsNotDoneAndHasLowPriority() {
 
         Task task = new Task("test");
 
@@ -26,7 +26,7 @@ class TaskTest {
     }
 
     @Test
-    void afterMarkAsDoneIsDoneReturnTrue() {
+    void markAsDoneSetsDoneToTrue() {
 
         Task task = new Task("test");
         task.markAsDone();

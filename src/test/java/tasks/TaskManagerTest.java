@@ -12,7 +12,7 @@ public class TaskManagerTest {
     TaskManager manager;
 
     @BeforeEach
-    void create() {
+    void setUp() {
         manager = new TaskManager(new InMemoryTaskRepository());
 
 
@@ -31,7 +31,7 @@ public class TaskManagerTest {
     }
 
     @Test
-    void deleteTaskThrowsTaskNotFoundExeption() {
+    void deleteTaskThrowsTaskNotFoundException() {
         assertThrows(TaskNotFoundException.class, () -> manager.deleteTask(2));
 
     }

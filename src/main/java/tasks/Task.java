@@ -9,7 +9,7 @@ public class Task {
     private static int nextId = 1;
     private final int id;
     private final String description;
-    private boolean statusIsDone = false;
+    private boolean done = false;
     private final Priority priority;
     private final LocalDate dueDate;
 
@@ -37,7 +37,7 @@ public class Task {
     private Task(int id, String description, boolean done, Priority priority,LocalDate dueDate) {
         this.id = id;
         this.description = description;
-        this.statusIsDone = done;
+        this.done = done;
         this.priority = Objects.requireNonNull(priority, "Priorytet nie może być null");
         this.dueDate = dueDate;
         nextId = Math.max(nextId, id + 1);
@@ -57,7 +57,7 @@ public class Task {
     }
 
     public boolean isDone() {
-        return statusIsDone;
+        return done;
     }
 
     public Priority getPriority() {
@@ -70,13 +70,13 @@ public class Task {
 
 
     public void markAsDone() {
-        statusIsDone = true;
+        done = true;
     }
 
     @Override
     public String toString() {
 
-        String status = statusIsDone ? "Wykonane" : "Do zrobienia";
+        String status = done ? "Wykonane" : "Do zrobienia";
         String deadline = getDueDate()
                 .map(LocalDate::toString)
                 .orElse("brak");
