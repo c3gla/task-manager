@@ -40,7 +40,11 @@ public class InMemoryTaskRepositoryTest {
         assertTrue(repository.deleteById(task.getId()));
         assertFalse(repository.findAll().contains(task));
 
-        assertFalse(repository.deleteById(task.getId()));
+    }
+
+    @Test
+    void deleteByIdReturnFalse() {
+        assertFalse(repository.deleteById(-1));
     }
 
     @Test
