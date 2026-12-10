@@ -23,16 +23,16 @@ public class TaskManagerTest {
         Task task1 = new Task("test1");
         manager.addTask(task1);
 
-        assertThrows(TaskNotFoundException.class, () -> manager.markAsDone(2));
+        assertThrows(TaskNotFoundException.class, () -> manager.markAsDone(task1.getId() + 1));
 
-        manager.markAsDone(1);
+        manager.markAsDone(task1.getId());
         assertTrue(task1.isDone());
 
     }
 
     @Test
     void deleteTaskThrowsTaskNotFoundException() {
-        assertThrows(TaskNotFoundException.class, () -> manager.deleteTask(2));
+        assertThrows(TaskNotFoundException.class, () -> manager.deleteTask(-1));
 
     }
 

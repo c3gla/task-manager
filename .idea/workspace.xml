@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="104d5730-0783-45f5-aa0a-d6366c64e767" name="Changes" comment="correct names">
+      <change beforePath="$PROJECT_DIR$/src/test/java/tasks/InMemoryTaskRepositoryTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/tasks/InMemoryTaskRepositoryTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/tasks/TaskManagerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/tasks/TaskManagerTest.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="ROOT_SYNC" value="DONT_SYNC" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "c3gla"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/c3gla/task-manager.git",
+    "accountId": "1216f4b2-d779-4074-a5ec-2b9046741e7c"
+  }
+}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 2,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3N6uYYtMfPByvQzCcXonRu53zG0" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_MARK_IGNORED_FILES_AS_EXCLUDED": "true",
+    "JUnit.InMemoryTaskRepositoryTest.addedTaskInFindAllAndFindByIdReturnIt.executor": "Debug",
+    "JUnit.InMemoryTaskRepositoryTest.changingReturnListDoNotChangeRepositoryContents.executor": "Run",
+    "JUnit.InMemoryTaskRepositoryTest.deleteByIdDeleteTaskOrReturnFalse.executor": "Run",
+    "JUnit.InMemoryTaskRepositoryTest.findAllReturnOnlyMatchingTasks.executor": "Run",
+    "JUnit.InMemoryTaskRepositoryTest.findByIdReturnOptionalEmpty.executor": "Run",
+    "JUnit.InMemoryTaskRepositoryTest.findByIdReturnOptionalEmptyWhenEmpty.executor": "Run",
+    "JUnit.TaskManagerTest.deleteTaskThrowsTaskNotFoundException.executor": "Run",
+    "JUnit.TaskManagerTest.deleteTaskThrowsTaskNotFoundExeption.executor": "Run",
+    "JUnit.TaskManagerTest.findOverdueTasksReturnOnlyOverdueTasks.executor": "Run",
+    "JUnit.TaskManagerTest.markAsDoneThrowTaskNotFoundException.executor": "Run",
+    "JUnit.TaskManagerTest.markAsDoneThrowTaskNotFoundExceptionWhen.executor": "Run",
+    "JUnit.TaskTest.afterMarkAsDoneIsDoneReturnTrue.executor": "Run",
+    "JUnit.TaskTest.constructorThrowsWhenDescriptionIsBlank.executor": "Run",
+    "JUnit.TaskTest.getDueDateReturnEmptyOptionalWhenNullAndDateWhenNot.executor": "Run",
+    "JUnit.TaskTest.newTaskHasGreaterId.executor": "Run",
+    "JUnit.TaskTest.newTaskHaveStatusFalseAndPriorityLOW.executor": "Run",
+    "JUnit.TaskTest.twoRestoreTaskWithSameIdAreEqualAndWithDifferentAreNot.executor": "Run",
+    "Maven.task-manager [compile].executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "master",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/Users/jakubcygielski/java/task-manager/src/main/java",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/main/java" />
+    </key>
+  </component>
+  <component name="RunManager" selected="JUnit.InMemoryTaskRepositoryTest.findAllReturnOnlyMatchingTasks">
+    <configuration name="InMemoryTaskRepositoryTest.deleteByIdDeleteTaskOrReturnFalse" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="task-manager" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="tasks.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="tasks" />
+      <option name="MAIN_CLASS_NAME" value="tasks.InMemoryTaskRepositoryTest" />
+      <option name="METHOD_NAME" value="deleteByIdDeleteTaskOrReturnFalse" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="InMemoryTaskRepositoryTest.findAllReturnOnlyMatchingTasks" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="task-manager" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="tasks.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="tasks" />
+      <option name="MAIN_CLASS_NAME" value="tasks.InMemoryTaskRepositoryTest" />
+      <option name="METHOD_NAME" value="findAllReturnOnlyMatchingTasks" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="TaskManagerTest.deleteTaskThrowsTaskNotFoundException" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="task-manager" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="tasks.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="tasks" />
+      <option name="MAIN_CLASS_NAME" value="tasks.TaskManagerTest" />
+      <option name="METHOD_NAME" value="deleteTaskThrowsTaskNotFoundException" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="TaskManagerTest.findOverdueTasksReturnOnlyOverdueTasks" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="task-manager" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="tasks.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="tasks" />
+      <option name="MAIN_CLASS_NAME" value="tasks.TaskManagerTest" />
+      <option name="METHOD_NAME" value="findOverdueTasksReturnOnlyOverdueTasks" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="TaskManagerTest.markAsDoneThrowTaskNotFoundException" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="task-manager" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="tasks.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="tasks" />
+      <option name="MAIN_CLASS_NAME" value="tasks.TaskManagerTest" />
+      <option name="METHOD_NAME" value="markAsDoneThrowTaskNotFoundException" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="JUnit.InMemoryTaskRepositoryTest.findAllReturnOnlyMatchingTasks" />
+        <item itemvalue="JUnit.TaskManagerTest.deleteTaskThrowsTaskNotFoundException" />
+        <item itemvalue="JUnit.TaskManagerTest.markAsDoneThrowTaskNotFoundException" />
+        <item itemvalue="JUnit.InMemoryTaskRepositoryTest.deleteByIdDeleteTaskOrReturnFalse" />
+        <item itemvalue="JUnit.TaskManagerTest.findOverdueTasksReturnOnlyOverdueTasks" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10968.63" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10968.63" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="104d5730-0783-45f5-aa0a-d6366c64e767" name="Changes" comment="" />
+      <created>1796579887421</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1796579887421</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="add .gitignore" />
+    <MESSAGE value="Initialize Maven project;&#10;Add task manager classes" />
+    <MESSAGE value="Initialize Maven project;" />
+    <MESSAGE value="Add JUnit 5 dependency" />
+    <MESSAGE value="Add unit tests for Task" />
+    <MESSAGE value="Extract findOverdueTasks from showOverdueTasks" />
+    <MESSAGE value="Add tests for InMemoryTaskRepositoryTest" />
+    <MESSAGE value="Add tests for TaskManager" />
+    <MESSAGE value="correct names" />
+    <option name="LAST_COMMIT_MESSAGE" value="correct names" />
+  </component>
+</project>

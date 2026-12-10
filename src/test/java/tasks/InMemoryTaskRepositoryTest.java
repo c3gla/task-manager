@@ -23,7 +23,7 @@ public class InMemoryTaskRepositoryTest {
 
         repository.add(task);
         assertTrue(repository.findAll().contains(task));
-        assertEquals(task, repository.findById(1).get());
+        assertEquals(task, repository.findById(task.getId()).get());
 
     }
 
@@ -37,10 +37,10 @@ public class InMemoryTaskRepositoryTest {
         Task task = new Task("Test");
         repository.add(task);
 
-        assertTrue(repository.deleteById(1));
+        assertTrue(repository.deleteById(task.getId()));
         assertFalse(repository.findAll().contains(task));
 
-        assertFalse(repository.deleteById(3));
+        assertFalse(repository.deleteById(task.getId()));
     }
 
     @Test
@@ -57,14 +57,14 @@ public class InMemoryTaskRepositoryTest {
 
     @Test
     void findAllReturnOnlyMatchingTasks() {
-        Task task1 = new Task("test1");
-        Task task2 = new Task("test2");
+        Task task1 = new Task("test1", Priority.LOW);
+        Task task2 = new Task("test2", Priority.HIGH);
 
         repository.add(task1);
         repository.add(task2);
 
-        assertEquals(List.of(task2), repository.findAll(task -> task.getId() > 1));
-        assertEquals(List.of(task1, task2), repository.findAll(task -> task.getId() > 0));
+        assertEquals(List.of(task1), repository.findAll(task -> task.getPriority() == task1.getPriority()));
+        assertEquals(List.of(task1, task2), repository.findAll(task -> task.getPriority().ordinal() >= task1.getPriority().ordinal()));
 
     }
 
