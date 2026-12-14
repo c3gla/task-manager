@@ -34,7 +34,7 @@ public class JdbcTaskRepository implements TaskRepository{
                 stmt.executeUpdate();
 
         } catch (SQLException e) {
-            throw new RuntimeException("Nie udało się stworzyć tabeli", e);
+            throw new RuntimeException("Nie udało się stworzyć tabeli: ", e);
         }
     }
 
@@ -52,7 +52,7 @@ public class JdbcTaskRepository implements TaskRepository{
             stmt.setObject(5, task.getDueDate().orElse(null));
             stmt.executeUpdate();
         } catch (SQLException e) {
-            throw new RuntimeException("Nie udało się dodać zadania " + e);
+            throw new RuntimeException("Nie udało się dodać zadania: " + e);
         }
 
     }
@@ -77,7 +77,7 @@ public class JdbcTaskRepository implements TaskRepository{
                     tasks.add(mapRow(rs));
                 }
         }catch (SQLException e) {
-            throw new RuntimeException("Nie udało się odczytać zadań" + e);
+            throw new RuntimeException("Nie udało się odczytać zadań: " + e);
         }
 
         return tasks;
@@ -85,16 +85,79 @@ public class JdbcTaskRepository implements TaskRepository{
 
     @Override
     public List<Task> findAll(Predicate<Task> condition) {
-        return List.of();
+        List<Task> tasks = findAll();
+        List<Task> newTasks = new ArrayList<>();
+
+        for(Task t : tasks) {
+            if(condition.test(t)){
+                newTasks.add(t);
+            }
+        }
+
+        return newTasks;
     }
 
     @Override
     public boolean deleteById(int id) {
-        return false;
+        String delete = "DELETE FROM tasks WHERE id = ?";
+        int taskBeenDeleted;
+
+        try(Connection conn = dataSource.getConnection();
+        PreparedStatement stmt = conn.prepareStatement(delete)){
+            stmt.setInt(1, id);
+            taskBeenDeleted = stmt.executeUpdate();
+            return taskBeenDeleted > 0;
+
+        }catch (SQLException e) {
+            throw new RuntimeException("Nie usunięto zadania: " + e);
+        }
+
     }
 
     @Override
     public Optional<Task> findById(int id) {
-        return Optional.empty();
+        String find = "SELECT * FROM tasks WHERE id = ?";
+        Optional<Task> task;
+
+        try(Connection conn = dataSource.getConnection();
+        PreparedStatement stmt = conn.prepareStatement(find)){
+            stmt.setInt(1, id);
+            try(ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    task = Optional.of(mapRow(rs));
+                } else {
+                    task = Optional.empty();
+                }
+            }
+
+        } catch (SQLException e){
+            task = Optional.empty();
+            throw new RuntimeException("Nie znaleziono zadania: " + e);
+        }
+
+
+        return task;
+    }
+
+    @Override
+    public void update(Task task) {
+        if(deleteById(task.getId())){
+            add(task);
+        }
+
+//        String update = "UPDATE tasks SET description = ?, done = ?, priority = ?, due_date = ? WHERE id = ?";
+//
+//        try(Connection conn = dataSource.getConnection();
+//        PreparedStatement stmt = conn.prepareStatement(update)){
+//            stmt.setString(1, task.getDescription());
+//            stmt.setBoolean(2, task.isDone());
+//            stmt.setString(3, task.getPriority().toString());
+//            stmt.setObject(4, task.getDueDate().orElse(null));
+//            stmt.setInt(5, task.getId());
+//            stmt.executeUpdate();
+//
+//        } catch (SQLException e) {
+//            throw new RuntimeException("Nie udało się zaktualizować zadania: " + e);
+//        }
     }
 }
