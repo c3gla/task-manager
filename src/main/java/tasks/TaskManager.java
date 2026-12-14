@@ -19,12 +19,6 @@ public class TaskManager {
         repository.add(task);
     }
 
-    public List<Task> getAllTasks() {
-        return repository.findAll();
-    }
-
-
-
 
     public void deleteTask(int id) {
         if(!repository.deleteById(id)) {
@@ -38,6 +32,7 @@ public class TaskManager {
                 () -> new TaskNotFoundException("Zadanie o id " + id + " nie istnieje."));
 
         task.markAsDone();
+        repository.update(task);
 
     }
 

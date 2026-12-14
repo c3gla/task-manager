@@ -139,7 +139,7 @@ public class Main {
 
                 case 0 -> {
                     try {
-                        taskFileStorage.save(manager.getAllTasks(), path);
+                        taskFileStorage.save(manager.getTasks(), path);
                         System.out.println("Zapisano plik");
                     } catch (IOException e) {
                         System.out.println("Nie udało się zapisać pliku. Error: " + e.getMessage());
