@@ -42,4 +42,9 @@ public class InMemoryTaskRepository implements TaskRepository {
         return Optional.ofNullable(tasks.get(id));
     }
 
+    @Override
+    public void update(Task task) {
+        tasks.replace(task.getId(), task);
+    }
+
 }

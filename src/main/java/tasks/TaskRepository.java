@@ -11,6 +11,7 @@ public interface TaskRepository {
     List<Task> findAll(Predicate<Task> condition);
     boolean deleteById(int id);
     Optional<Task> findById(int id);
+    void update(Task task);
 
 
 
