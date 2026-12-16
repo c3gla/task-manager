@@ -1,5 +1,7 @@
 package tasks;
 
+import org.h2.jdbcx.JdbcDataSource;
+
 import java.io.IOException;
 import java.nio.file.Path;
 import java.time.LocalDate;
@@ -11,20 +13,15 @@ import java.util.Scanner;
 public class Main {
 
     public static void main(String[] args) {
-        TaskManager manager = new TaskManager(new InMemoryTaskRepository());
+        JdbcDataSource dataSource = new JdbcDataSource();
+        dataSource.setURL("jdbc:h2:./data/tasks;DB_CLOSE_DELAY=-1");
+        JdbcTaskRepository repository = new JdbcTaskRepository(dataSource);
+        repository.createTableIfNotExists();
+
+        TaskManager manager = new TaskManager(repository);
+
         Scanner scanner = new Scanner(System.in);
         boolean running = true;
-        TaskFileStorage taskFileStorage = new TaskFileStorage();
-        Path path = Path.of("tasks.csv");
-        try {
-            List<Task> tasks = taskFileStorage.load(path);
-            for (Task t : tasks) {
-                manager.addTask(t);
-            }
-            System.out.println("Wczytano zadania");
-        } catch (IOException e) {
-            System.out.println("Nie wczytano zadań. Błąd: " + e.getMessage());
-        }
 
         while (running) {
             System.out.println("1. Dodaj zadanie");
@@ -57,7 +54,6 @@ public class Main {
                     Optional<Priority> priority = loadPriority(scanner);
                     if(priority.isEmpty()) break;
 
-                    System.out.println("Podaj termin wykonania w formacie rrrr-mm-dd lub wciśnij Enter, aby pominąć: ");
                     LocalDate parseDate = loadDate(scanner);
                     try {
                         manager.addTask(new Task(description, priority.get(), parseDate));
@@ -137,15 +133,8 @@ public class Main {
                     printTasks(manager.getTasksContaining(text), "Brak zadań o tym opisie.");
                 }
 
-                case 0 -> {
-                    try {
-                        taskFileStorage.save(manager.getTasks(), path);
-                        System.out.println("Zapisano plik");
-                    } catch (IOException e) {
-                        System.out.println("Nie udało się zapisać pliku. Error: " + e.getMessage());
-                    }
-                    running = false;
-                }
+                case 0 -> running = false;
+
 
                 default -> System.out.println("Brak takiej opcji");
 
