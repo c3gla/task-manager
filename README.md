@@ -7,7 +7,7 @@ Konsolowa aplikacja do zarządzania zadaniami napisana w Javie (Maven).
 - usuwanie i oznaczanie zadań jako wykonane
 - sortowanie i filtrowanie według priorytetu, lista zaległych zadań
 - statystyki i wyszukiwanie po opisie
-- zapis i odczyt zadań z pliku `tasks.csv`
+- zapis i odczyt zadań z pliku z bazy H2
 
 ## Uruchomienie
 Wymagania: JDK 26.0.1, Maven.
@@ -16,14 +16,12 @@ Wymagania: JDK 26.0.1, Maven.
 
 ## Struktura
 - `Task`, `Priority` – model
-- `TaskRepository`, `InMemoryTaskRepository` – przechowywanie zadań
+- `TaskRepository`, `InMemoryTaskRepository`, `JdbcTaskRepository` – przechowywanie zadań
 - `TaskManager` – logika aplikacji
-- `TaskFileStorage` – zapis i odczyt z pliku
+- `TaskFileStorage` – zapis i odczyt z pliku (nie używany zamieniono zapisywanie danych do bazy)
 
 ## Znane ograniczenia
-- opis zadania nie może zawierać znaku `;` (format pliku)
-- zadania zapisują się tylko przy wyjściu z programu (opcja 0)
+- zadania mają swoje unikalne id więc po usunięciu w liście zadań zostaje dziura
 
 ## Plan rozwoju
-- baza danych zamiast pamięci i pliku
 - REST API w Spring Boot
