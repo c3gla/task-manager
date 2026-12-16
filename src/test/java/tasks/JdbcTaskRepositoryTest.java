@@ -30,8 +30,9 @@ public class JdbcTaskRepositoryTest {
 
     @Test
     void addedTaskReturnInFindAll() {
-        repository.add(new Task("Opis", Priority.HIGH, null));
-        Task task = Task.restore(1, "Opis", false, Priority.HIGH, null);
+        Task task = new Task("Opis", Priority.HIGH, null);
+        repository.add(task);
+        Task task2 = Task.restore(task.getId(), task.getDescription(), task.isDone(), task.getPriority(), task.getDueDate().orElse(null));
 
         assertEquals(List.of(task), repository.findAll());
         assertEquals(task.getDescription(), repository.findAll().getFirst().getDescription());
