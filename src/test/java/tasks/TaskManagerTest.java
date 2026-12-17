@@ -45,7 +45,7 @@ public class TaskManagerTest {
     }
 
     @Test
-    void findOverdueTasksReturnOnlyOverdueTasks() {
+    void findOverdueTasksReturnsOnlyOverdueTasks() {
         Task task1 = new Task("test1", Priority.LOW, LocalDate.now().plusDays(5));
         Task task2 = new Task("test2", Priority.LOW, LocalDate.now().plusMonths(1));
         Task task3 = new Task("test3", Priority.LOW, LocalDate.now().minusDays(2));
@@ -89,7 +89,7 @@ public class TaskManagerTest {
     }
 
     @Test
-    void getStatisticsReturnCorrectData() {
+    void getStatisticsReturnsCorrectData() {
         Task task1 = new Task("test1", Priority.LOW, LocalDate.now().plusDays(5));
         Task task2 = new Task("test2", Priority.HIGH, LocalDate.now().plusMonths(1));
         Task task3 = new Task("test3", Priority.MEDIUM, LocalDate.now().minusDays(2));
@@ -104,6 +104,27 @@ public class TaskManagerTest {
 
         assertEquals(new TaskStatistics(4,1, Map.of(Priority.LOW, 2L, Priority.MEDIUM, 1L, Priority.HIGH, 1L))
                 , manager.getStatistics());
+    }
+
+    @Test
+    void getStatisticsReturnsZeroes() {
+        assertEquals(new TaskStatistics(0,0,Map.of()), manager.getStatistics());
+    }
+
+    @Test
+    void getOverdueTasksReturnsOverdueTasks() {
+        Task task1 = new Task("test1", Priority.LOW, LocalDate.now().plusDays(5));
+        Task task2 = new Task("test2", Priority.HIGH, LocalDate.now().plusMonths(1));
+        Task task3 = new Task("test3", Priority.MEDIUM, LocalDate.now().minusDays(2));
+        Task task4 = new Task("test4", Priority.LOW, LocalDate.now().minusWeeks(3));
+
+        manager.addTask(task1);
+        manager.addTask(task2);
+        manager.addTask(task3);
+        manager.addTask(task4);
+
+        assertEquals(List.of(task3, task4), manager.getOverdueTasks());
+
     }
 
 

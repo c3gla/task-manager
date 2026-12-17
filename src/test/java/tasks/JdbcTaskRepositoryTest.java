@@ -4,6 +4,7 @@ import org.h2.jdbcx.JdbcDataSource;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -30,9 +31,8 @@ public class JdbcTaskRepositoryTest {
 
     @Test
     void addedTaskReturnInFindAll() {
-        Task task = new Task("Opis", Priority.HIGH, null);
+        Task task = Task.restore(10,"Data", true, Priority.HIGH, LocalDate.parse("2027-06-06"));
         repository.add(task);
-        Task task2 = Task.restore(task.getId(), task.getDescription(), task.isDone(), task.getPriority(), task.getDueDate().orElse(null));
 
         assertEquals(List.of(task), repository.findAll());
         assertEquals(task.getDescription(), repository.findAll().getFirst().getDescription());
@@ -46,7 +46,7 @@ public class JdbcTaskRepositoryTest {
         Task task = new Task("Opis", Priority.HIGH, null);
         repository.add(task);
 
-        assertEquals(task, repository.findById(1).get());
+        assertEquals(task, repository.findById(task.getId()).get());
     }
 
     @Test
