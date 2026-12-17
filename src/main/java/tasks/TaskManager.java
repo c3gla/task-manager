@@ -62,7 +62,7 @@ public class TaskManager {
         List<Task> tasks = repository.findAll();
 
         long numberOfTasks = tasks.size();
-        if(numberOfTasks == 0) throw new ArithmeticException("Brak zadań.");
+        if(numberOfTasks == 0) return new TaskStatistics(0, 0, Map.of());
 
         long numberOfCompletedTasks = tasks.stream()
                 .filter(Task::isDone)
