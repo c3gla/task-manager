@@ -17,7 +17,7 @@ public class JdbcTaskRepositoryTest {
     @BeforeEach
     void setUp() {
         JdbcDataSource dataSource = new JdbcDataSource();
-        dataSource.setURL("jdbc:h2:./data/tasks" + UUID.randomUUID() + ";DB_CLOSE_DELAY=-1");
+        dataSource.setURL("jdbc:h2:mem:tasks" + UUID.randomUUID() + ";DB_CLOSE_DELAY=-1");
         repository = new JdbcTaskRepository(dataSource);
         repository.createTableIfNotExists();
     }
@@ -92,6 +92,8 @@ public class JdbcTaskRepositoryTest {
 
         assertTrue(manager.getTasks().getFirst().isDone());
     }
+
+
 
 
 
