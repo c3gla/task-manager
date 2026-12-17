@@ -34,7 +34,7 @@ public class JdbcTaskRepository implements TaskRepository{
                 stmt.executeUpdate();
 
         } catch (SQLException e) {
-            throw new RuntimeException("Nie udało się stworzyć tabeli: ", e);
+            throw new RuntimeException("Failed to create the table: ", e);
         }
     }
 
@@ -52,7 +52,7 @@ public class JdbcTaskRepository implements TaskRepository{
             stmt.setObject(5, task.getDueDate().orElse(null));
             stmt.executeUpdate();
         } catch (SQLException e) {
-            throw new RuntimeException("Nie udało się dodać zadania: " + e);
+            throw new RuntimeException("Failed to add the task: ", e);
         }
 
     }
@@ -77,7 +77,7 @@ public class JdbcTaskRepository implements TaskRepository{
                     tasks.add(mapRow(rs));
                 }
         }catch (SQLException e) {
-            throw new RuntimeException("Nie udało się odczytać zadań: " + e);
+            throw new RuntimeException("Failed to find the task: ", e);
         }
 
         return tasks;
@@ -109,7 +109,7 @@ public class JdbcTaskRepository implements TaskRepository{
             return taskBeenDeleted > 0;
 
         }catch (SQLException e) {
-            throw new RuntimeException("Nie usunięto zadania: " + e);
+            throw new RuntimeException("Failed to delete the task: ", e);
         }
 
     }
@@ -132,7 +132,7 @@ public class JdbcTaskRepository implements TaskRepository{
 
         } catch (SQLException e){
             task = Optional.empty();
-            throw new RuntimeException("Nie znaleziono zadania: " + e);
+            throw new RuntimeException("Failed to find the task: ", e);
         }
 
 
@@ -141,23 +141,20 @@ public class JdbcTaskRepository implements TaskRepository{
 
     @Override
     public void update(Task task) {
-        if(deleteById(task.getId())){
-            add(task);
-        }
 
-//        String update = "UPDATE tasks SET description = ?, done = ?, priority = ?, due_date = ? WHERE id = ?";
-//
-//        try(Connection conn = dataSource.getConnection();
-//        PreparedStatement stmt = conn.prepareStatement(update)){
-//            stmt.setString(1, task.getDescription());
-//            stmt.setBoolean(2, task.isDone());
-//            stmt.setString(3, task.getPriority().toString());
-//            stmt.setObject(4, task.getDueDate().orElse(null));
-//            stmt.setInt(5, task.getId());
-//            stmt.executeUpdate();
-//
-//        } catch (SQLException e) {
-//            throw new RuntimeException("Nie udało się zaktualizować zadania: " + e);
-//        }
+        String update = "UPDATE tasks SET description = ?, done = ?, priority = ?, due_date = ? WHERE id = ?";
+
+        try(Connection conn = dataSource.getConnection();
+        PreparedStatement stmt = conn.prepareStatement(update)){
+            stmt.setString(1, task.getDescription());
+            stmt.setBoolean(2, task.isDone());
+            stmt.setString(3, task.getPriority().toString());
+            stmt.setObject(4, task.getDueDate().orElse(null));
+            stmt.setInt(5, task.getId());
+            if(stmt.executeUpdate() < 1) throw new TaskNotFoundException("There is nothing to update.");
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Failed to update the task: ", e);
+        }
     }
 }
