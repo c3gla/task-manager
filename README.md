@@ -18,7 +18,7 @@ Wymagania: JDK 26.0.1, Maven.
 - `Task`, `Priority` – model
 - `TaskRepository`, `InMemoryTaskRepository`, `JdbcTaskRepository` – przechowywanie zadań
 - `TaskManager` – logika aplikacji
-- `TaskFileStorage` – zapis i odczyt z pliku (nie używany zamieniono zapisywanie danych do bazy)
+
 
 ## Znane ograniczenia
 - zadania mają swoje unikalne id więc po usunięciu w liście zadań zostaje dziura
