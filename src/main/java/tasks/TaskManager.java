@@ -1,10 +1,7 @@
 package tasks;
 
 import java.time.LocalDate;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Map;
-import java.util.TreeMap;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public class TaskManager {
@@ -41,7 +38,7 @@ public class TaskManager {
     }
 
     public List<Task> getTasksSortedByPriority() {
-        List<Task> tasks = repository.findAll();
+        List<Task> tasks = new ArrayList<>(repository.findAll());
 
         tasks.sort(Comparator.comparing(Task::getPriority).reversed().thenComparing(Task::getId));
 

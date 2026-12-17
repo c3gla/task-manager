@@ -1,7 +1,5 @@
 package tasks;
 
-import org.h2.jdbcx.JdbcDataSource;
-
 import javax.sql.DataSource;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -131,7 +129,6 @@ public class JdbcTaskRepository implements TaskRepository{
             }
 
         } catch (SQLException e){
-            task = Optional.empty();
             throw new RuntimeException("Failed to find the task: ", e);
         }
 
