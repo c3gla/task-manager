@@ -6,7 +6,7 @@ import java.util.function.Predicate;
 
 public interface TaskRepository {
 
-    void add(Task task);
+    Task add(Task task);
     List<Task> findAll();
     List<Task> findAll(Predicate<Task> condition);
     boolean deleteById(int id);

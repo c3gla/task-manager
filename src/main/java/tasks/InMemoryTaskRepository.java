@@ -6,11 +6,17 @@ import java.util.function.Predicate;
 public class InMemoryTaskRepository implements TaskRepository {
 
     private final Map<Integer, Task> tasks = new LinkedHashMap<>();
-
+    private int nextId = 1;
 
     @Override
-    public void add(Task task) {
-        tasks.put(task.getId(), task);
+    public Task add(Task task) {
+        if (!Objects.isNull(task.getId())) throw new IllegalArgumentException("Task cannot have an id");
+
+        int newId = nextId++;
+        Task t = Task.restore(newId, task.getDescription(), task.isDone(), task.getPriority(), task.getDueDate().orElse(null));
+        tasks.put(newId, t);
+
+        return t;
     }
 
     @Override

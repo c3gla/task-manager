@@ -56,8 +56,8 @@ public class Main {
 
                     LocalDate parseDate = loadDate(scanner);
                     try {
-                        manager.addTask(new Task(description, priority.get(), parseDate));
-                        System.out.println("Zadanie dodano!");
+                        Task task = manager.addTask(new Task(description, priority.get(), parseDate));
+                        System.out.println("Task added, id: " + task.getId());
                     } catch (IllegalArgumentException e) {
                         System.out.println(e.getMessage());
                     }

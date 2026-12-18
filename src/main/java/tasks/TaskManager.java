@@ -12,8 +12,8 @@ public class TaskManager {
         this.repository = repository;
     }
 
-    public void addTask(Task task) {
-        repository.add(task);
+    public Task addTask(Task task) {
+        return repository.add(task);
     }
 
 
