@@ -31,22 +31,22 @@ public class JdbcTaskRepositoryTest {
 
     @Test
     void addedTaskReturnInFindAll() {
-        Task task = Task.restore(10,"Data", true, Priority.HIGH, LocalDate.parse("2027-06-06"));
-        repository.add(task);
+        Task task = new Task("Test", Priority.HIGH, null);
+        Task saved = repository.add(task);
 
-        assertEquals(List.of(task), repository.findAll());
-        assertEquals(task.getDescription(), repository.findAll().getFirst().getDescription());
-        assertEquals(task.isDone(), repository.findAll().getFirst().isDone());
-        assertEquals(task.getPriority(), repository.findAll().getFirst().getPriority());
-        assertEquals(task.getDueDate(), repository.findAll().getFirst().getDueDate());
+        assertEquals(List.of(saved), repository.findAll());
+        assertEquals(saved.getDescription(), repository.findAll().getFirst().getDescription());
+        assertEquals(saved.isDone(), repository.findAll().getFirst().isDone());
+        assertEquals(saved.getPriority(), repository.findAll().getFirst().getPriority());
+        assertEquals(saved.getDueDate(), repository.findAll().getFirst().getDueDate());
     }
 
     @Test
     void findByIdReturnExistingTask() {
         Task task = new Task("Opis", Priority.HIGH, null);
-        repository.add(task);
+        Task saved = repository.add(task);
 
-        assertEquals(task, repository.findById(task.getId()).get());
+        assertEquals(saved, repository.findById(saved.getId()).get());
     }
 
     @Test
@@ -57,9 +57,9 @@ public class JdbcTaskRepositoryTest {
     @Test
     void deleteByIdDeleteTask() {
         Task task = new Task("Opis", Priority.HIGH, null);
-        repository.add(task);
+        Task saved = repository.add(task);
 
-        assertTrue(repository.deleteById(task.getId()));
+        assertTrue(repository.deleteById(saved.getId()));
     }
 
     @Test
@@ -74,12 +74,12 @@ public class JdbcTaskRepositoryTest {
         Task task3 = new Task("Opis3", Priority.LOW, null);
         Task task4 = new Task("Opis4", Priority.MEDIUM, null);
 
-        repository.add(task1);
-        repository.add(task2);
-        repository.add(task3);
-        repository.add(task4);
+        Task saved1 = repository.add(task1);
+        Task saved2 = repository.add(task2);
+        Task saved3 = repository.add(task3);
+        Task saved4 = repository.add(task4);
 
-        assertEquals(List.of(task2, task3), repository.findAll(t -> t.getPriority().equals(Priority.LOW)));
+        assertEquals(List.of(saved2, saved3), repository.findAll(t -> t.getPriority().equals(Priority.LOW)));
     }
 
     @Test
@@ -87,8 +87,8 @@ public class JdbcTaskRepositoryTest {
         Task task = new Task("Opis", Priority.HIGH, null);
 
         TaskManager manager = new TaskManager(repository);
-        manager.addTask(task);
-        manager.markAsDone(task.getId());
+        Task saved = manager.addTask(task);
+        manager.markAsDone(saved.getId());
 
         assertTrue(manager.getTasks().getFirst().isDone());
     }

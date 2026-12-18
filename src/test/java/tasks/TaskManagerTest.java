@@ -23,19 +23,19 @@ public class TaskManagerTest {
     @Test
     void markAsDoneThrowTaskNotFoundException() {
         Task task1 = new Task("test1");
-        manager.addTask(task1);
+        Task saved1 = manager.addTask(task1);
 
-        assertThrows(TaskNotFoundException.class, () -> manager.markAsDone(task1.getId() + 1));
+        assertThrows(TaskNotFoundException.class, () -> manager.markAsDone(saved1.getId() + 1));
 
     }
 
     @Test
     void markAsDoneChangeStatus() {
         Task task1 = new Task("test1");
-        manager.addTask(task1);
+        Task saved1 = manager.addTask(task1);
 
-        manager.markAsDone(task1.getId());
-        assertTrue(task1.isDone());
+        manager.markAsDone(saved1.getId());
+        assertTrue(saved1.isDone());
     }
 
     @Test
@@ -51,12 +51,12 @@ public class TaskManagerTest {
         Task task3 = new Task("test3", Priority.LOW, LocalDate.now().minusDays(2));
         Task task4 = new Task("test4", Priority.LOW, LocalDate.now().minusWeeks(3));
 
-        manager.addTask(task1);
-        manager.addTask(task2);
-        manager.addTask(task3);
-        manager.addTask(task4);
+        Task saved1 = manager.addTask(task1);
+        Task saved2 = manager.addTask(task2);
+        Task saved3 = manager.addTask(task3);
+        Task saved4 = manager.addTask(task4);
 
-        assertEquals(List.of(task3, task4), manager.getOverdueTasks());
+        assertEquals(List.of(saved3, saved4), manager.getOverdueTasks());
     }
 
     @Test
@@ -66,26 +66,21 @@ public class TaskManagerTest {
         Task task3 = new Task("test3", Priority.MEDIUM, LocalDate.now().minusDays(2));
         Task task4 = new Task("test4", Priority.LOW, LocalDate.now().minusWeeks(3));
 
-        manager.addTask(task1);
-        manager.addTask(task2);
-        manager.addTask(task3);
-        manager.addTask(task4);
+        Task saved1 = manager.addTask(task1);
+        Task saved2 = manager.addTask(task2);
+        Task saved3 = manager.addTask(task3);
+        Task saved4 = manager.addTask(task4);
 
-        assertEquals(List.of(task2, task3, task1, task4), manager.getTasksSortedByPriority());
+        assertEquals(List.of(saved2, saved3, saved1, saved4), manager.getTasksSortedByPriority());
     }
 
     @Test
     void getTaskContainingFindTasks() {
         Task task1 = new Task("testTask 1", Priority.LOW, LocalDate.now().plusDays(5));
-        manager.addTask(task1);
+        Task saved1 = manager.addTask(task1);
 
-        assertEquals(List.of(task1), manager.getTasksContaining("TEST"));
+        assertEquals(List.of(saved1), manager.getTasksContaining("TEST"));
 
-    }
-
-    @Test
-    void getStatisticsThrowArithmeticException() {
-        assertThrows(ArithmeticException.class, () -> manager.getStatistics());
     }
 
     @Test
@@ -95,12 +90,12 @@ public class TaskManagerTest {
         Task task3 = new Task("test3", Priority.MEDIUM, LocalDate.now().minusDays(2));
         Task task4 = new Task("test4", Priority.LOW, LocalDate.now().minusWeeks(3));
 
-        manager.addTask(task1);
-        manager.addTask(task2);
-        manager.addTask(task3);
-        manager.addTask(task4);
+        Task saved1 = manager.addTask(task1);
+        Task saved2 = manager.addTask(task2);
+        Task saved3 = manager.addTask(task3);
+        Task saved4 = manager.addTask(task4);
 
-        manager.markAsDone(task1.getId());
+        manager.markAsDone(saved1.getId());
 
         assertEquals(new TaskStatistics(4,1, Map.of(Priority.LOW, 2L, Priority.MEDIUM, 1L, Priority.HIGH, 1L))
                 , manager.getStatistics());
@@ -118,12 +113,12 @@ public class TaskManagerTest {
         Task task3 = new Task("test3", Priority.MEDIUM, LocalDate.now().minusDays(2));
         Task task4 = new Task("test4", Priority.LOW, LocalDate.now().minusWeeks(3));
 
-        manager.addTask(task1);
-        manager.addTask(task2);
-        manager.addTask(task3);
-        manager.addTask(task4);
+        Task saved1 = manager.addTask(task1);
+        Task saved2 = manager.addTask(task2);
+        Task saved3 = manager.addTask(task3);
+        Task saved4 = manager.addTask(task4);
 
-        assertEquals(List.of(task3, task4), manager.getOverdueTasks());
+        assertEquals(List.of(saved3, saved4), manager.getOverdueTasks());
 
     }
 

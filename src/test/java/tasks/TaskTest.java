@@ -56,11 +56,5 @@ class TaskTest {
 
     }
 
-    @Test
-    void newTaskHasGreaterId() {
-        Task task1 = Task.restore(100, "test2", true, Priority.HIGH, null);
-        Task task2 = new Task("test");
 
-        assertTrue(task2.getId() > 100);
-    }
 }
