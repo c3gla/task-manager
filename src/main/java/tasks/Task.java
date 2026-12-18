@@ -6,8 +6,7 @@ import java.util.Optional;
 
 public class Task {
 
-    private static int nextId = 1;
-    private final int id;
+    private Integer id;
     private final String description;
     private boolean done = false;
     private final Priority priority;
@@ -28,10 +27,9 @@ public class Task {
         }
 
         this.description = description;
-        id = nextId;
+        id = null;
         this.priority = Objects.requireNonNull(priority, "Priorytet nie może być null");
         this.dueDate = dueDate;
-        nextId++;
     }
 
     private Task(int id, String description, boolean done, Priority priority,LocalDate dueDate) {
@@ -40,7 +38,7 @@ public class Task {
         this.done = done;
         this.priority = Objects.requireNonNull(priority, "Priorytet nie może być null");
         this.dueDate = dueDate;
-        nextId = Math.max(nextId, id + 1);
+
 
     }
 
@@ -48,9 +46,11 @@ public class Task {
         return new Task(id, description, done, priority, dueDate);
     }
 
-    public int getId() {
+    public Integer getId() {
         return id;
     }
+
+    public void setId(Integer id) {this.id = id;}
 
     public String getDescription() {
         return description;
@@ -88,14 +88,16 @@ public class Task {
 
     @Override
     public boolean equals(Object o) {
+        if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Task task = (Task) o;
-        return id == task.getId();
+        if(id == null || task.id == null) return false;
+        return id.equals(task.id);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id);
+        return getClass().hashCode();
     }
 }
 
