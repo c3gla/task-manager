@@ -17,7 +17,7 @@ Wymagania: JDK 26.0.1, Maven.
 ## Struktura
 - `Task`, `Priority` – model
 - `TaskRepository`, `InMemoryTaskRepository`, `JdbcTaskRepository` – przechowywanie zadań
-- `TaskManager` – logika aplikacji
+- `TaskService` – logika aplikacji
 
 
 ## Znane ograniczenia
