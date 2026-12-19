@@ -4,18 +4,17 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
-import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class TaskManagerTest {
-    TaskManager manager;
+public class TaskServiceTest {
+    TaskService manager;
 
     @BeforeEach
     void setUp() {
-        manager = new TaskManager(new InMemoryTaskRepository());
+        manager = new TaskService(new InMemoryTaskRepository());
 
 
     }
