@@ -4,7 +4,6 @@ import org.h2.jdbcx.JdbcDataSource;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -18,9 +17,8 @@ public class JdbcTaskRepositoryTest {
     @BeforeEach
     void setUp() {
         JdbcDataSource dataSource = new JdbcDataSource();
-        dataSource.setURL("jdbc:h2:mem:tasks" + UUID.randomUUID() + ";DB_CLOSE_DELAY=-1");
+        dataSource.setURL("jdbc:h2:mem:tasks" + UUID.randomUUID() + ";DB_CLOSE_DELAY=-1;INIT=RUNSCRIPT FROM 'classpath:schema.sql'");
         repository = new JdbcTaskRepository(dataSource);
-        repository.createTableIfNotExists();
     }
 
     @Test
@@ -86,7 +84,7 @@ public class JdbcTaskRepositoryTest {
     void markAsDoneChangeDone() {
         Task task = new Task("Opis", Priority.HIGH, null);
 
-        TaskManager manager = new TaskManager(repository);
+        TaskService manager = new TaskService(repository);
         Task saved = manager.addTask(task);
         manager.markAsDone(saved.getId());
 
