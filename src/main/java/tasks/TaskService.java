@@ -28,8 +28,7 @@ public class TaskService {
     }
 
     public void markAsDone(int id) {
-        Task task = repository.findById(id).orElseThrow(
-                () -> new TaskNotFoundException("Zadanie o id " + id + " nie istnieje."));
+        Task task = getTask(id);
 
         task.markAsDone();
         repository.update(task);
@@ -77,6 +76,10 @@ public class TaskService {
 
     public List<Task> getTasksContaining(String text) {
         return repository.findAll(task -> task.getDescription().toLowerCase().contains(text.toLowerCase()));
+    }
+
+    public Task getTask(int id){
+        return repository.findById(id).orElseThrow(() -> new TaskNotFoundException("Task with id: " + id + " not found."));
     }
 
 
