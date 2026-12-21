@@ -27,12 +27,13 @@ public class TaskService {
         }
     }
 
-    public void markAsDone(int id) {
+    public Task markAsDone(int id) {
         Task task = getTask(id);
 
         task.markAsDone();
         repository.update(task);
 
+        return task;
     }
 
     public List<Task> getTasks() {
