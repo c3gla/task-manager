@@ -22,8 +22,7 @@ public class TaskService {
 
     public void deleteTask(int id) {
         if(!repository.deleteById(id)) {
-            throw new TaskNotFoundException("Zadanie o id "
-            + id + " nie istnieje.");
+            throw new TaskNotFoundException("Task with id: " + id + " not found.");
         }
     }
 

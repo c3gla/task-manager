@@ -22,7 +22,7 @@ public class JdbcTaskRepository implements TaskRepository{
 
     @Override
     public Task add(Task task) {
-        if (!Objects.isNull(task.getId())) throw new IllegalArgumentException("Task cannot have an id");
+        if (!Objects.isNull(task.getId())) throw new IllegalArgumentException("Task cannot have an id.");
 
         String addTask = "INSERT INTO tasks (description, done, priority, due_date) VALUES (?, ?, ?, ?)";
 
@@ -37,7 +37,7 @@ public class JdbcTaskRepository implements TaskRepository{
             stmt.executeUpdate();
 
             try (ResultSet rs = stmt.getGeneratedKeys()) {
-                if (!rs.next()) throw new SQLException("No generated id returned");
+                if (!rs.next()) throw new SQLException("No generated id returned.");
 
                 int newId = rs.getInt(1);
                 return Task.restore(newId, task.getDescription(), task.isDone(), task.getPriority(), task.getDueDate().orElse(null));

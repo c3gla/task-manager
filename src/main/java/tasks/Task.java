@@ -23,12 +23,12 @@ public class Task {
 
     public Task(String description, Priority priority, LocalDate dueDate) {
         if (description == null || description.isBlank()) {
-            throw new IllegalArgumentException("Zadanie nie może nie mieć treści.");
+            throw new IllegalArgumentException("The description cannot be empty.");
         }
 
         this.description = description;
         id = null;
-        this.priority = Objects.requireNonNull(priority, "Priorytet nie może być null");
+        this.priority = Objects.requireNonNull(priority, "The priority cannot be empty.");
         this.dueDate = dueDate;
     }
 
@@ -36,7 +36,7 @@ public class Task {
         this.id = id;
         this.description = description;
         this.done = done;
-        this.priority = Objects.requireNonNull(priority, "Priorytet nie może być null");
+        this.priority = Objects.requireNonNull(priority, "The priority cannot be empty.");
         this.dueDate = dueDate;
 
 
@@ -76,12 +76,12 @@ public class Task {
     @Override
     public String toString() {
 
-        String status = done ? "Wykonane" : "Do zrobienia";
+        String status = done ? "Done" : "To do";
         String deadline = getDueDate()
                 .map(LocalDate::toString)
-                .orElse("brak");
+                .orElse("Null");
 
-        return String.format("Zadanie %d: %s. Status: %s. Ważność: %s. Termin: %s",
+        return String.format("Task %d: %s. Status: %s. Priority: %s. Deadline: %s",
                 id, description, status, priority, deadline);
 
     }
