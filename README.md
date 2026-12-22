@@ -1,63 +1,107 @@
 # Task Manager
 
-A task management application written in Java (Maven).
-
-- **Base URL:** `http://localhost:8080/`
-- **Format:** JSON (`application/json`)
-- **Versioning:** `v1`
+A REST API for managing tasks, written in Java with Spring Boot. Data is stored in an H2 database file.
 
 ## Features
 - Adding tasks with a priority and an optional due date
 - Deleting tasks and marking them as done
-- Sorting and filtering by priority, listing overdue tasks
-- Statistics and searching by description
-- Saving and reading tasks from an H2 database file
+- Filtering and sorting by priority, listing overdue tasks
+- Searching by description (case-insensitive)
+- Statistics: total, completed and per priority
+
+## Tech Stack
+Java 25, Spring Boot 4 (Web MVC, JDBC), H2, Maven, JUnit
 
 ## Getting Started
-1. Requirements: JDK 26.0.1, Maven.
-    - In IntelliJ: open the project and run the `TaskManagerApplication` class
-    - Tests: `mvn test`
+Requirements: JDK 25 or newer, Maven.
 
-2. Send a sample request:
+Run the application (it starts on port 8080):
 
 ```bash
-curl -i -X POST http://localhost:8080/tasks -H "Content-Type: application/json" -d '{"description":"Buy milk","priority":"HIGH","dueDate":"2026-12-30"}'
-
-curl http://localhost:8080/tasks
+mvn spring-boot:run
 ```
+
+Run the tests:
+
+```bash
+mvn test
+```
+
+The database file is created in the `data/` directory on first start.
 
 ## Endpoints
 
-| Method | Path | Description | Auth |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/tasks?priority=HIGH&sort=priority` | List of all tasks (optional filtering by priority and/or sorting by priority) | No |
-| `GET` | `/tasks/overdue` | List of overdue tasks | No |
-| `GET` | `/tasks/{id}` | Get a specific task by ID | No |
-| `GET` | `/tasks/search?text=Buy` | List of tasks containing the specified text in the description | No |
-| `GET` | `/tasks/statistics` | Task statistics | No |
-| `POST` | `/tasks` | Create a new task | No |
-| `DELETE` | `/tasks/{id}` | Delete a task | No |
-| `PATCH` | `/tasks/{id}/done` | Mark a task as done | No |
+Base URL: `http://localhost:8080`. Requests and responses use JSON.
 
-### Example Response (`201 Created`)
+| Method | Path | Description | Success |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/tasks` | List all tasks | `200` |
+| `GET` | `/tasks?priority=HIGH` | List tasks with the given priority (`LOW`, `MEDIUM`, `HIGH`) | `200` |
+| `GET` | `/tasks?sort=priority` | List all tasks, highest priority first | `200` |
+| `GET` | `/tasks/{id}` | Get a task by id | `200` |
+| `GET` | `/tasks/overdue` | List unfinished tasks with a due date in the past | `200` |
+| `GET` | `/tasks/search?text=buy` | List tasks whose description contains the text | `200` |
+| `GET` | `/tasks/statistics` | Get task statistics | `200` |
+| `POST` | `/tasks` | Create a task | `201` |
+| `PATCH` | `/tasks/{id}/done` | Mark a task as done | `200` |
+| `DELETE` | `/tasks/{id}` | Delete a task | `204` |
+
+If both `priority` and `sort` are given, only the filter is applied. Unknown `sort` values are ignored.
+
+### Example: creating a task
+
+```bash
+curl -i -X POST http://localhost:8080/tasks -H "Content-Type: application/json" -d '{"description":"Buy milk","priority":"HIGH","dueDate":"2026-12-30"}'
+```
+
+`description` is required. `priority` defaults to `LOW`, and `dueDate` (`yyyy-MM-dd`) is optional.
+
+The response has status `201 Created` and a `Location: /tasks/1` header:
 
 ```json
 {
-  "id": 3,
-  "description": "test",
-  "done": true,
-  "priority": "LOW",
-  "dueDate": null
+  "id": 1,
+  "description": "Buy milk",
+  "done": false,
+  "priority": "HIGH",
+  "dueDate": "2026-12-30"
 }
 ```
 
-## Error Codes
+## Errors
 
-| Code | Meaning | What to do |
-| :--- | :--- | :--- |
-| `400` | Invalid input data | Check the fields and types in the payload |
-| `404` | Not found | Check the resource `id` |
+Errors use the `ProblemDetail` format:
+
+```json
+{
+  "title": "Not Found",
+  "status": 404,
+  "detail": "Task with id: 999 not found."
+}
+```
+
+| Code | Meaning |
+| :--- | :--- |
+| `400` | Invalid input, e.g. an empty description, an unknown priority or a wrong date format |
+| `404` | The task does not exist |
+
+## Project Structure
+- `TaskController` – maps HTTP requests to service calls
+- `GlobalExceptionHandler` – maps exceptions to HTTP error responses
+- `TaskService` – application logic
+- `TaskRepository`, `JdbcTaskRepository` – data access
+- `Task`, `Priority`, `TaskStatistics` – model
+- `CreateTaskRequest`, `TaskResponse` – request and response bodies
+
+## Known Limitations
+- No authentication: anyone who can reach the API can change all tasks
+- Only the done status of an existing task can be changed
+- Some `400` responses have a generic message, e.g. for an unknown priority in the request body
+
+## History
+The project started as a console application. That version is marked with the `v1-console` tag.
 
 ## Roadmap
-- Input validation and error handling
-- Authorization
+- Spring Data JPA, field validation and controller tests
+- PostgreSQL and Docker
+- Authentication with Spring Security
