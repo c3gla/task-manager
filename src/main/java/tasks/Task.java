@@ -6,7 +6,7 @@ import java.util.Optional;
 
 public class Task {
 
-    private Integer id;
+    private final Integer id;
     private final String description;
     private boolean done = false;
     private final Priority priority;
@@ -49,8 +49,6 @@ public class Task {
     public Integer getId() {
         return id;
     }
-
-    public void setId(Integer id) {this.id = id;}
 
     public String getDescription() {
         return description;
