@@ -4,6 +4,7 @@ import org.h2.jdbcx.JdbcDataSource;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -29,7 +30,8 @@ public class JdbcTaskRepositoryTest {
 
     @Test
     void addedTaskReturnInFindAll() {
-        Task task = new Task("Test", Priority.HIGH, null);
+        Task task = new Task("Test", Priority.HIGH, LocalDate.of(2027, 6, 6));
+        task.markAsDone();
         Task saved = repository.add(task);
 
         assertEquals(List.of(saved), repository.findAll());
