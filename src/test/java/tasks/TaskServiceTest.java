@@ -103,6 +103,8 @@ public class TaskServiceTest {
         Task saved3 = service.addTask(task3);
         Task saved4 = service.addTask(task4);
 
+        service.addTask(new Task("future", Priority.LOW, LocalDate.now().plusDays(5)));
+
         assertEquals(List.of(saved3, saved4), service.getOverdueTasks());
 
     }
