@@ -1,17 +1,32 @@
 package tasks;
 
+import jakarta.persistence.*;
+
 import java.time.LocalDate;
 import java.util.Objects;
 import java.util.Optional;
 
+@Entity
+@Table(name="tasks")
+
 public class Task {
 
-    private final Integer id;
-    private final String description;
-    private boolean done = false;
-    private final Priority priority;
-    private final LocalDate dueDate;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
 
+    @Column(nullable = false)
+    private String description;
+
+    private boolean done = false;
+
+    @Enumerated(EnumType.STRING)
+    private Priority priority;
+
+    private LocalDate dueDate;
+
+
+    protected Task() {}
 
     public Task(String description) {
         this(description, Priority.LOW, null);
