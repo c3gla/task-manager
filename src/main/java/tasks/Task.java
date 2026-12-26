@@ -8,7 +8,6 @@ import java.util.Optional;
 
 @Entity
 @Table(name="tasks")
-
 public class Task {
 
     @Id
@@ -21,6 +20,7 @@ public class Task {
     private boolean done = false;
 
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private Priority priority;
 
     private LocalDate dueDate;
