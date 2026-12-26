@@ -1,17 +1,17 @@
 package tasks;
 
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Predicate;
 
-public interface TaskRepository {
+public interface TaskRepository extends JpaRepository<Task, Integer> {
 
-    Task add(Task task);
-    List<Task> findAll();
-    List<Task> findAll(Predicate<Task> condition);
-    boolean deleteById(int id);
-    Optional<Task> findById(int id);
-    void update(Task task);
+  List<Task> findByPriority(Priority priority);
+  List<Task> findByDescriptionContainingIgnoreCase(String description);
+  List<Task> findByDoneFalseAndDueDateBefore(LocalDate date);
 
 
 

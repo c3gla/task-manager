@@ -1,5 +1,6 @@
 package tasks;
 
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -16,23 +17,22 @@ public class TaskService {
     }
 
     public Task addTask(Task task) {
-        return repository.add(task);
+        return repository.save(task);
     }
 
 
     public void deleteTask(int id) {
-        if(!repository.deleteById(id)) {
-            throw new TaskNotFoundException("Task with id: " + id + " not found.");
-        }
+        Task task = repository.findById(id).orElseThrow(() -> new TaskNotFoundException("Task with id: " + id + " not found."));
+        repository.delete(task);
     }
 
     public Task markAsDone(int id) {
         Task task = getTask(id);
 
         task.markAsDone();
-        repository.update(task);
+        return repository.save(task);
 
-        return task;
+
     }
 
     public List<Task> getTasks() {
@@ -40,6 +40,7 @@ public class TaskService {
     }
 
     public List<Task> getTasksSortedByPriority() {
+       //return repository.findAll((Sort) Comparator.comparing(Task::getPriority).reversed().thenComparing(Task::getId));
         List<Task> tasks = new ArrayList<>(repository.findAll());
 
         tasks.sort(Comparator.comparing(Task::getPriority).reversed().thenComparing(Task::getId));
@@ -48,12 +49,11 @@ public class TaskService {
     }
 
     public List<Task> getTasksByPriority(Priority priority) {
-        return repository.findAll(task -> task.getPriority() == priority);
+        return repository.findByPriority(priority);
     }
 
     public List<Task> getOverdueTasks() {
-        return repository.findAll(task -> !task.isDone() &&
-                task.getDueDate().filter(d -> d.isBefore(LocalDate.now())).isPresent());
+        return repository.findByDoneFalseAndDueDateBefore(LocalDate.now());
     }
 
     public TaskStatistics getStatistics() {
@@ -75,7 +75,7 @@ public class TaskService {
     }
 
     public List<Task> getTasksContaining(String text) {
-        return repository.findAll(task -> task.getDescription().toLowerCase().contains(text.toLowerCase()));
+        return repository.findByDescriptionContainingIgnoreCase(text);
     }
 
     public Task getTask(int id){

@@ -2,6 +2,8 @@ package tasks;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -9,12 +11,17 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@DataJpaTest
 public class TaskServiceTest {
+
+    @Autowired
+    TaskRepository repository;
+
     TaskService service;
 
     @BeforeEach
     void setUp() {
-        service = new TaskService(new InMemoryTaskRepository());
+        service = new TaskService(repository);
 
 
     }
