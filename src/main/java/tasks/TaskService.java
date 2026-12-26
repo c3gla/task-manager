@@ -1,6 +1,5 @@
 package tasks;
 
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -40,7 +39,6 @@ public class TaskService {
     }
 
     public List<Task> getTasksSortedByPriority() {
-       //return repository.findAll((Sort) Comparator.comparing(Task::getPriority).reversed().thenComparing(Task::getId));
         List<Task> tasks = new ArrayList<>(repository.findAll());
 
         tasks.sort(Comparator.comparing(Task::getPriority).reversed().thenComparing(Task::getId));
