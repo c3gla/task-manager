@@ -21,7 +21,7 @@ public class TaskService {
 
 
     public void deleteTask(int id) {
-        Task task = repository.findById(id).orElseThrow(() -> new TaskNotFoundException("Task with id: " + id + " not found."));
+        Task task = getTask(id);
         repository.delete(task);
     }
 
