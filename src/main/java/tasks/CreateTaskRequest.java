@@ -7,7 +7,7 @@ import jakarta.validation.constraints.Size;
 import java.time.LocalDate;
 
 public record CreateTaskRequest(
-        @NotBlank(message = "description is required.")
+        @NotBlank(message = "Description is required.")
         @Size(max = 200, message = "Description can have at most 200 characters.")
         String description,
         Priority priority,

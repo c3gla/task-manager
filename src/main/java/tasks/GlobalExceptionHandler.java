@@ -16,7 +16,6 @@ import java.util.Map;
 import java.util.TreeMap;
 
 @RestControllerAdvice
-
 public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
