@@ -1,5 +1,6 @@
 package tasks;
 
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -7,6 +8,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
+@Transactional(readOnly = true)
 public class TaskService {
 
     private final TaskRepository repository;
@@ -15,21 +17,22 @@ public class TaskService {
         this.repository = repository;
     }
 
+    @Transactional
     public Task addTask(Task task) {
         return repository.save(task);
     }
 
-
+    @Transactional
     public void deleteTask(int id) {
         Task task = getTask(id);
         repository.delete(task);
     }
 
+    @Transactional
     public Task markAsDone(int id) {
         Task task = getTask(id);
-
         task.markAsDone();
-        return repository.save(task);
+        return task;
 
 
     }
