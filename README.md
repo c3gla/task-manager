@@ -3,14 +3,14 @@
 A REST API for managing tasks, written in Java with Spring Boot. Data is stored in an H2 database file.
 
 ## Features
-- Adding tasks with a priority and an optional due date
+- Adding tasks (max 200 characters) with a priority and an optional due date (not from the past)
 - Deleting tasks and marking them as done
 - Filtering and sorting by priority, listing overdue tasks
 - Searching by description (case-insensitive)
 - Statistics: total, completed and per priority
 
 ## Tech Stack
-Java 25, Spring Boot 4 (Web MVC, JDBC), H2, Maven, JUnit
+Java 25, Spring Boot 4 (Web MVC, Spring Data JPA), H2, Maven, JUnit
 
 ## Getting Started
 Requirements: JDK 25 or newer, Maven.
@@ -51,7 +51,7 @@ If both `priority` and `sort` are given, only the filter is applied. Unknown `so
 ### Example: creating a task
 
 ```bash
-curl -i -X POST http://localhost:8080/tasks -H "Content-Type: application/json" -d '{"description":"Buy milk","priority":"HIGH","dueDate":"2026-12-30"}'
+curl -i -X POST http://localhost:8080/tasks -H "Content-Type: application/json" -d '{"description":"Buy milk","priority":"HIGH","dueDate":"2028-12-30"}'
 ```
 
 `description` is required. `priority` defaults to `LOW`, and `dueDate` (`yyyy-MM-dd`) is optional.
@@ -64,7 +64,7 @@ The response has status `201 Created` and a `Location: /tasks/1` header:
   "description": "Buy milk",
   "done": false,
   "priority": "HIGH",
-  "dueDate": "2026-12-30"
+  "dueDate": "2028-12-30"
 }
 ```
 
@@ -84,12 +84,13 @@ Errors use the `ProblemDetail` format:
 | :--- | :--- |
 | `400` | Invalid input, e.g. an empty description, an unknown priority or a wrong date format |
 | `404` | The task does not exist |
+| `500` | Unknown error |
 
 ## Project Structure
 - `TaskController` – maps HTTP requests to service calls
 - `GlobalExceptionHandler` – maps exceptions to HTTP error responses
 - `TaskService` – application logic
-- `TaskRepository`, `JdbcTaskRepository` – data access
+- `TaskRepository` – data access
 - `Task`, `Priority`, `TaskStatistics` – model
 - `CreateTaskRequest`, `TaskResponse` – request and response bodies
 
@@ -100,8 +101,8 @@ Errors use the `ProblemDetail` format:
 
 ## History
 The project started as a console application. That version is marked with the `v1-console` tag.
+The project current of the program is `v2-rest-api`.
 
 ## Roadmap
-- Spring Data JPA, field validation and controller tests
 - PostgreSQL and Docker
 - Authentication with Spring Security
