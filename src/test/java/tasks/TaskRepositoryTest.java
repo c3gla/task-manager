@@ -37,13 +37,13 @@ public class TaskRepositoryTest {
     }
 
     @Test
-    void findByPriorityReturnsCorrectTasks() {
+    void findByPriorityOrderByIdReturnsCorrectTasks() {
 
         Task saved1 = repository.save(new Task("Buy milk", Priority.HIGH));
         Task saved2 = repository.save(new Task("Buy", Priority.HIGH));
         Task saved3 = repository.save(new Task("Clean", Priority.MEDIUM));
 
-        assertEquals(List.of(saved1, saved2), repository.findByPriority(Priority.HIGH));
+        assertEquals(List.of(saved1, saved2), repository.findByPriorityOrderById(Priority.HIGH));
     }
 
 

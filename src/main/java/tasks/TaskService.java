@@ -38,7 +38,7 @@ public class TaskService {
     }
 
     public List<Task> getTasks() {
-        return repository.findAll();
+        return repository.findAllByOrderById();
     }
 
     public List<Task> getTasksSortedByPriority() {
@@ -50,11 +50,11 @@ public class TaskService {
     }
 
     public List<Task> getTasksByPriority(Priority priority) {
-        return repository.findByPriority(priority);
+        return repository.findByPriorityOrderById(priority);
     }
 
     public List<Task> getOverdueTasks() {
-        return repository.findByDoneFalseAndDueDateBefore(LocalDate.now());
+        return repository.findByDoneFalseAndDueDateBeforeOrderById(LocalDate.now());
     }
 
     public TaskStatistics getStatistics() {
@@ -76,7 +76,7 @@ public class TaskService {
     }
 
     public List<Task> getTasksContaining(String text) {
-        return repository.findByDescriptionContainingIgnoreCase(text);
+        return repository.findByDescriptionContainingIgnoreCaseOrderById(text);
     }
 
     public Task getTask(int id){
