@@ -32,7 +32,8 @@ public class TaskApiTest {
         mockMvc.perform(get(location))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.description").value("Do"))
-                .andExpect(jsonPath("$.done").value(false));
+                .andExpect(jsonPath("$.done").value(false))
+                .andExpect(jsonPath("$.createdAt").isNotEmpty());
 
         mockMvc.perform(patch(location + "/done"))
                 .andExpect(status().isOk());

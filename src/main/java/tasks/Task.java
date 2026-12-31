@@ -2,6 +2,7 @@ package tasks;
 
 import jakarta.persistence.*;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.Objects;
 import java.util.Optional;
@@ -25,6 +26,9 @@ public class Task {
 
     private LocalDate dueDate;
 
+    @Column(nullable = false)
+    private Instant createdAt;
+
 
     protected Task() {}
 
@@ -45,6 +49,7 @@ public class Task {
         id = null;
         this.priority = Objects.requireNonNull(priority, "The priority cannot be empty.");
         this.dueDate = dueDate;
+        createdAt = Instant.now();
     }
 
     private Task(int id, String description, boolean done, Priority priority,LocalDate dueDate) {
@@ -80,6 +85,8 @@ public class Task {
     public Optional<LocalDate> getDueDate() {
         return Optional.ofNullable(dueDate);
     }
+
+    public Instant getCreatedAt() {return createdAt;}
 
 
     public void markAsDone() {
