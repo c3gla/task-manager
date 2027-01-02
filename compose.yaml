@@ -9,6 +9,22 @@ services:
       - "5432:5432"
     volumes:
       - tasks-data:/var/lib/postgresql
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -h localhost -U tasks -d tasks" ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
+  app:
+    build: .
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/tasks
+      DB_USER: tasks
+      DB_PASSWORD: secret
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
 volumes:
   tasks-data:
